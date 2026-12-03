@@ -4,7 +4,8 @@ function Hero() {
   return (
     <section className="hero">
       <div className="hero-content">
-        <h1>Reliable Repairs. Right at Your Doorstep.</h1>
+        <h1>Reliable Repairs.</h1>
+        <h1>Right at your doorstep</h1>
 
         <p>
           Book trusted technicians for your home appliance repairs.
