@@ -4,8 +4,9 @@ const router = express.Router();
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const authMiddleware = require('../middleware/authMiddleware');
+const roleMiddleware = require('../middleware/roleMiddleware');
 
-const User = require('../models/User');
+const User = require('../models/user');
 
 
 
@@ -43,7 +44,9 @@ router.post('/register', async (req, res) => {
 
         // 6. Generate JWT
         const token = jwt.sign(
-            { id: newUser._id },
+            { id: newUser._id,
+                role: newUser.role
+             },
             process.env.JWT_SECRET,
             { expiresIn: '1d' }
         );
@@ -105,7 +108,9 @@ router.post('/login', async (req, res) => {
 
         // 5. Generate JWT
         const token = jwt.sign(
-            { id: user._id },
+            { id: user._id,
+                role: user.role 
+            },
             process.env.JWT_SECRET,
             { expiresIn: '1d' }
         );
@@ -136,6 +141,28 @@ router.get('/profile', authMiddleware, (req, res) => {
         user: req.user
     });
 });
+
+router.get(
+    '/admin-test',
+    authMiddleware,
+    roleMiddleware('admin'),
+    (req, res) => {
+        res.status(200).json({
+            message: 'Welcome Admin!'
+        });
+    }
+);
+
+router.get(
+    '/technician-test',
+    authMiddleware,
+    roleMiddleware('technician'),
+    (req, res) => {
+        res.status(200).json({
+            message: 'Welcome Technician!'
+        });
+    }
+);
 
 
 module.exports = router;
