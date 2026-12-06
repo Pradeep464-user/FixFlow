@@ -9,8 +9,6 @@ const roleMiddleware = require('../middleware/roleMiddleware');
 const User = require('../models/user');
 
 
-
-
 router.post('/register', async (req, res) => {
     try {
         // 1. Extract data

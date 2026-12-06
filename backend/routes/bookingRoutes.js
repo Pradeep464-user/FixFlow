@@ -74,4 +74,30 @@ router.get(
     }
 );
 
+// Admin views all bookings
+router.get(
+    '/all',
+    authMiddleware,
+    roleMiddleware('admin'),
+    async (req, res) => {
+        try {
+            const bookings = await Booking.find({})
+                .populate('customer', 'name email')
+                .populate('technician', 'name email');
+
+            res.status(200).json({
+                message: 'All bookings fetched successfully',
+                bookings
+            });
+
+        } catch (error) {
+            console.error(error);
+
+            res.status(500).json({
+                message: 'Server error'
+            });
+        }
+    }
+);
+
 module.exports = router;
