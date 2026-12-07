@@ -4,7 +4,7 @@ const router = express.Router();
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const authMiddleware = require('../middleware/authMiddleware');
-const roleMiddleware = require('../middleware/roleMiddleware');
+
 
 const User = require('../models/user');
 
@@ -140,27 +140,7 @@ router.get('/profile', authMiddleware, (req, res) => {
     });
 });
 
-router.get(
-    '/admin-test',
-    authMiddleware,
-    roleMiddleware('admin'),
-    (req, res) => {
-        res.status(200).json({
-            message: 'Welcome Admin!'
-        });
-    }
-);
 
-router.get(
-    '/technician-test',
-    authMiddleware,
-    roleMiddleware('technician'),
-    (req, res) => {
-        res.status(200).json({
-            message: 'Welcome Technician!'
-        });
-    }
-);
 
 
 module.exports = router;
