@@ -1,3 +1,4 @@
+
 const mongoose = require('mongoose');
 
 const bookingSchema = new mongoose.Schema({
@@ -19,24 +20,30 @@ const bookingSchema = new mongoose.Schema({
         required: true
     },
 
-    problem: {
+    issueDescription: {
         type: String,
         required: true
     },
 
-    address: {
+    serviceAddress: {
         type: String,
         required: true
     },
 
-    bookingDate: {
+    preferredDate: {
         type: Date,
         required: true
     },
 
     status: {
         type: String,
-        enum: ['pending', 'assigned', 'in-progress', 'completed', 'cancelled'],
+        enum: [
+            'pending',
+            'assigned',
+            'in-progress',
+            'completed',
+            'cancelled'
+        ],
         default: 'pending'
     }
 
