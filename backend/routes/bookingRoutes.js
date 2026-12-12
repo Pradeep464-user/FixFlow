@@ -102,6 +102,106 @@ router.get(
     }
 );
 
+// Technician views assigned bookings
+router.get(
+    '/my-assignments',
+    authMiddleware,
+    roleMiddleware('technician'),
+    async (req, res) => {
+        try {
+            const bookings = await Booking.find({
+                technician: req.user.id
+            });
+
+            res.status(200).json({
+                message: 'Assigned bookings fetched successfully',
+                bookings
+            });
+
+        } catch (error) {
+            console.error(error);
+
+            res.status(500).json({
+                message: 'Server error'
+            });
+        }
+    }
+);
+
+// Technician updates booking status
+router.patch(
+    '/:id/status',
+    authMiddleware,
+    roleMiddleware('technician'),
+    async (req, res) => {
+        try {
+            // Extract booking ID and new status
+            const { id } = req.params;
+            const { status } = req.body;
+
+            // 1. Validate booking ID
+            if (!mongoose.Types.ObjectId.isValid(id)) {
+                return res.status(400).json({
+                    message: 'Invalid booking ID'
+                });
+            }
+
+            // 2. Validate status
+            if (!['in-progress', 'completed'].includes(status)) {
+                return res.status(400).json({
+                    message: 'Invalid booking status'
+                });
+            }
+
+            // 3. Find booking
+            const booking = await Booking.findById(id);
+
+            if (!booking) {
+                return res.status(404).json({
+                    message: 'Booking not found'
+                });
+            }
+
+            // 4. Verify technician ownership
+            if (booking.technician.toString() !== req.user.id) {
+                return res.status(403).json({
+                    message: 'You are not assigned to this booking'
+                });
+            }
+
+            // 5. Validate status transition
+            if (
+                !(
+                    (booking.status === 'assigned' && status === 'in-progress') ||
+                    (booking.status === 'in-progress' && status === 'completed')
+                )
+            ) {
+                return res.status(400).json({
+                    message: 'Invalid status transition'
+                });
+            }
+
+            // 6. Update booking status
+            booking.status = status;
+
+            await booking.save();
+
+            // 7. Send response
+            res.status(200).json({
+                message: 'Booking status updated successfully',
+                booking
+            });
+
+        } catch (error) {
+            console.error(error);
+
+            res.status(500).json({
+                message: 'Server error'
+            });
+        }
+    }
+);
+
 // Admin assigns a technician to a booking
 router.patch(
     '/:id/assign',
