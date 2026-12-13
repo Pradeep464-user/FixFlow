@@ -76,6 +76,68 @@ router.get(
     }
 );
 
+// Customer cancels their booking
+router.patch(
+    '/:id/cancel',
+    authMiddleware,
+    roleMiddleware('customer'),
+    async (req, res) => {
+        try {
+            // 1. Extract booking ID
+            const { id } = req.params;
+
+            // 2. Validate booking ID
+            if (!mongoose.Types.ObjectId.isValid(id)) {
+                return res.status(400).json({
+                    message: 'Invalid booking ID'
+                });
+            }
+
+            // 3. Find booking
+            const booking = await Booking.findById(id);
+
+            if (!booking) {
+                return res.status(404).json({
+                    message: 'Booking not found'
+                });
+            }
+
+            // 4. Verify booking ownership
+            if (booking.customer.toString() !== req.user.id) {
+                return res.status(403).json({
+                    message: 'You cannot cancel another customer\'s booking'
+                });
+            }
+
+            // 5. Check booking status
+            if (booking.status !== 'pending') {
+                return res.status(400).json({
+                    message: 'Only pending bookings can be cancelled'
+                });
+            }
+
+            // 6. Update booking status
+            booking.status = 'cancelled';
+
+            await booking.save();
+
+            // 7. Send response
+            res.status(200).json({
+                message: 'Booking cancelled successfully',
+                booking
+            });
+
+        } catch (error) {
+            console.error(error);
+
+            res.status(500).json({
+                message: 'Server error'
+            });
+        }
+    }
+);
+
+
 // Admin views all bookings
 router.get(
     '/all',
