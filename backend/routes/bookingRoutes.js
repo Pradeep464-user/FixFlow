@@ -27,14 +27,37 @@ router.post(
                 });
             }
 
+            const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+            if (!datePattern.test(bookingDate)) {
+                return res.status(400).json({
+                    message: 'Invalid date format. Use YYYY-MM-DD'
+                });
+            }
+            const [year, month, day] = bookingDate.split('-').map(Number);
+            const selectedDate = new Date(year, month - 1, day);
+            if (
+                selectedDate.getFullYear() !== year ||
+                selectedDate.getMonth() !== month - 1 ||
+                selectedDate.getDate() !== day
+            ) {
+                return res.status(400).json({
+                    message: 'Invalid booking date'
+                });
+            }
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            if (selectedDate < today) {
+                return res.status(400).json({
+                    message: 'Booking date cannot be in the past'
+                });
+            }
             const booking = await Booking.create({
-    customer: req.user.id,
-    appliance,
-    issueDescription: problem,
-    serviceAddress: address,
-    preferredDate: bookingDate
-});
-
+                customer: req.user.id,
+                appliance,
+                issueDescription: problem,
+                serviceAddress: address,
+                preferredDate: bookingDate
+            });
             res.status(201).json({
                 message: 'Booking created successfully',
                 booking
@@ -225,7 +248,7 @@ router.patch(
             }
 
             // 4. Verify technician ownership
-            if (booking.technician.toString() !== req.user.id) {
+            if (!booking.technician || booking.technician.toString() !== req.user.id) {
                 return res.status(403).json({
                     message: 'You are not assigned to this booking'
                 });
