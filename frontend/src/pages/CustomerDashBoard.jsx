@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import './CustomerDashboard.css';
+import './CustomerDashBoard.css';
 
 function CustomerDashboard() {
     const [bookingNumber, setBookingNumber] = useState('');
@@ -15,10 +15,21 @@ function CustomerDashboard() {
 
     const steps = [
         'Booking Created',
-        'Payment',
+        'Technician Assigned',
         'In Progress',
         'Completed'
     ];
+
+    // Temporary status until backend integration
+    const currentStatus = 'assigned';
+    const statusStepMap = {
+    pending: 0,
+    assigned: 1,
+    'in-progress': 2,
+    completed: 3
+};
+
+const currentStep = statusStepMap[currentStatus] ?? -1;
 
     const handleTrackBooking = () => {
         if (!bookingNumber.trim()) {
@@ -169,10 +180,10 @@ function CustomerDashboard() {
 
                                     <div
                                         className={`step-circle ${
-                                            index < 2 ? 'completed' : ''
+                                            index <= currentStep ? 'completed' : ''
                                         }`}
                                     >
-                                        {index === 0
+                                        {index < currentStep
                                             ? '✓'
                                             : index + 1}
                                     </div>

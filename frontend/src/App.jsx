@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import CustomerDashboard from './pages/CustomerDashBoard';
+import TechnicianDashboard from './pages/TechnicianDashBoard';
 
 function App() {
     return (
@@ -10,6 +11,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
             <Route path="/customer-dashboard" element={<CustomerDashboard />} />
+            <Route path="/technician-dashboard" element={<TechnicianDashboard />} />
         </Routes>
     );
 }

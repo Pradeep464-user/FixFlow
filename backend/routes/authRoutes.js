@@ -72,7 +72,7 @@ router.post('/register', async (req, res) => {
 router.post('/login', async (req, res) => {
     try {
         // 1. Extract email and password
-        const { email, password } = req.body;
+        const { email, password, role } = req.body;
 
         // 2. Validate input
         if (!email || !password) {
@@ -101,6 +101,12 @@ router.post('/login', async (req, res) => {
         if (!isMatch) {
             return res.status(401).json({
                 message: 'Invalid email or password'
+            });
+        }
+
+        if (role && user.role !== role) {
+            return res.status(403).json({
+                message: 'Please select the correct account type'
             });
         }
 
