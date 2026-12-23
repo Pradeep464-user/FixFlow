@@ -1,18 +1,16 @@
-
 import { useState, useEffect } from 'react';
-import './TechnicianDashboard.css';
+import './TechnicianDashBoard.css';
 
 function TechnicianDashboard() {
-
     const user = JSON.parse(localStorage.getItem('user') || '{}');
 
     const [assignedBookings, setAssignedBookings] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [actionError, setActionError] = useState('');
+    const [updatingBookingId, setUpdatingBookingId] = useState(null);
 
-    // Fetch bookings assigned to the logged-in technician
     useEffect(() => {
-
         const fetchAssignedBookings = async () => {
             try {
                 const token = localStorage.getItem('token');
@@ -34,13 +32,10 @@ function TechnicianDashboard() {
                 const data = await response.json();
 
                 if (!response.ok) {
-                    throw new Error(
-                        data.message || 'Failed to fetch bookings'
-                    );
+                    throw new Error(data.message || 'Failed to fetch bookings');
                 }
 
                 setAssignedBookings(data.bookings || []);
-
             } catch (err) {
                 setError(err.message);
             } finally {
@@ -49,10 +44,8 @@ function TechnicianDashboard() {
         };
 
         fetchAssignedBookings();
-
     }, []);
 
-    // Calculate booking statistics
     const inProgressCount = assignedBookings.filter(
         booking => booking.status === 'in-progress'
     ).length;
@@ -61,19 +54,55 @@ function TechnicianDashboard() {
         booking => booking.status === 'completed'
     ).length;
 
+    const updateBookingStatus = async (bookingId, newStatus) => {
+        try {
+            setActionError('');
+            setUpdatingBookingId(bookingId);
+
+            const token = localStorage.getItem('token');
+
+            const response = await fetch(
+                `http://localhost:5000/api/bookings/${bookingId}/status`,
+                {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        status: newStatus
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Failed to update booking');
+            }
+
+            setAssignedBookings(previousBookings =>
+                previousBookings.map(booking =>
+                    booking._id === bookingId ? data.booking : booking
+                )
+            );
+        } catch (err) {
+            setActionError(err.message);
+        } finally {
+            setUpdatingBookingId(null);
+        }
+    };
+
     return (
         <div className="technician-dashboard">
 
-            {/* TOP NAVBAR */}
             <header className="tech-header">
-
                 <div className="brand">
                     <span className="brand-fix">Fix</span>
                     <span className="brand-flow">Flow</span>
                 </div>
 
                 <div className="tech-profile">
-
                     <div className="profile-avatar">
                         {(user.name || 'T').charAt(0).toUpperCase()}
                     </div>
@@ -82,18 +111,13 @@ function TechnicianDashboard() {
                         <strong>{user.name || 'Technician'}</strong>
                         <small>Technician</small>
                     </div>
-
                 </div>
-
             </header>
 
             <div className="tech-body">
 
-                {/* SIDEBAR */}
                 <aside className="tech-sidebar">
-
                     <nav>
-
                         <div className="tech-nav-item active">
                             <span>▦</span> Dashboard
                         </div>
@@ -109,12 +133,9 @@ function TechnicianDashboard() {
                         <div className="tech-nav-item">
                             <span>♟</span> My Profile
                         </div>
-
                     </nav>
-
                 </aside>
 
-                {/* MAIN CONTENT */}
                 <main className="tech-main">
 
                     <div className="tech-heading">
@@ -124,7 +145,6 @@ function TechnicianDashboard() {
                         </p>
                     </div>
 
-                    {/* SUMMARY CARDS */}
                     <section className="tech-stats">
 
                         <div className="tech-stat-card">
@@ -144,7 +164,6 @@ function TechnicianDashboard() {
 
                     </section>
 
-                    {/* ASSIGNED BOOKINGS */}
                     <section className="tech-bookings">
 
                         <div className="tech-bookings-header">
@@ -160,29 +179,26 @@ function TechnicianDashboard() {
                             <p>{error}</p>
                         )}
 
+                        {actionError && (
+                            <p>{actionError}</p>
+                        )}
+
                         {!loading && !error && assignedBookings.length === 0 && (
                             <p>No assigned bookings found.</p>
                         )}
 
                         {!loading && !error && assignedBookings.map(booking => (
 
-                            <div
-                                className="tech-booking-card"
-                                key={booking._id}
-                            >
+                            <div className="tech-booking-card" key={booking._id}>
 
                                 <div className="tech-booking-top">
-
                                     <strong>
                                         Booking #{booking._id.slice(-6)}
                                     </strong>
 
                                     <span className="tech-status">
-                                        {booking.status
-                                            .replace('-', ' ')
-                                            .toUpperCase()}
+                                        {booking.status.replace('-', ' ').toUpperCase()}
                                     </span>
-
                                 </div>
 
                                 <h3>{booking.appliance}</h3>
@@ -192,14 +208,17 @@ function TechnicianDashboard() {
                                 <div className="tech-booking-details">
 
                                     <span>
-                                        Customer ID: {booking.customer}
+                                        Customer ID: {
+                                            typeof booking.customer === 'object'
+                                                ? booking.customer?.name || booking.customer?._id
+                                                : booking.customer
+                                        }
                                     </span>
 
                                     <span>
                                         Preferred Date: {
-                                            new Date(
-                                                booking.preferredDate
-                                            ).toLocaleDateString('en-IN')
+                                            new Date(booking.preferredDate)
+                                                .toLocaleDateString('en-IN')
                                         }
                                     </span>
 
@@ -209,9 +228,45 @@ function TechnicianDashboard() {
 
                                 </div>
 
-                                <button className="tech-action-button">
-                                    View Booking
-                                </button>
+                                {booking.status === 'assigned' && (
+                                    <button
+                                        className="tech-action-button"
+                                        disabled={updatingBookingId !== null}
+                                        onClick={() =>
+                                            updateBookingStatus(
+                                                booking._id,
+                                                'in-progress'
+                                            )
+                                        }
+                                    >
+                                        {updatingBookingId === booking._id
+                                            ? 'Updating...'
+                                            : 'Start Job'}
+                                    </button>
+                                )}
+
+                                {booking.status === 'in-progress' && (
+                                    <button
+                                        className="tech-action-button"
+                                        disabled={updatingBookingId !== null}
+                                        onClick={() =>
+                                            updateBookingStatus(
+                                                booking._id,
+                                                'completed'
+                                            )
+                                        }
+                                    >
+                                        {updatingBookingId === booking._id
+                                            ? 'Updating...'
+                                            : 'Mark as Completed'}
+                                    </button>
+                                )}
+
+                                {booking.status === 'completed' && (
+                                    <p className="tech-completed-message">
+                                        ✓ Job Completed
+                                    </p>
+                                )}
 
                             </div>
 
@@ -220,9 +275,7 @@ function TechnicianDashboard() {
                     </section>
 
                 </main>
-
             </div>
-
         </div>
     );
 }

@@ -633,3 +633,65 @@
         font-size: 7px;
     }
 }
+
+/* =========================================
+   BOOK A REPAIR FORM
+========================================= */
+
+.tracking-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tracking-card form .booking-input {
+    width: 100%;
+    height: auto;
+    min-height: 75px;
+    flex: none;
+    padding: 12px 15px;
+}
+
+.tracking-card form .booking-input input,
+.tracking-card form .booking-input select,
+.tracking-card form .booking-input textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #17345A;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+.tracking-card form .booking-input select {
+    cursor: pointer;
+}
+
+.tracking-card form .booking-input textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.tracking-card form .booking-input input::placeholder,
+.tracking-card form .booking-input textarea::placeholder {
+    color: #9AAABD;
+}
+
+.tracking-card form .track-button {
+    align-self: flex-start;
+    min-width: 160px;
+}
+
+.tracking-card form .track-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Mobile form adjustments */
+
+@media (max-width: 700px) {
+    .tracking-card form .track-button {
+        width: 100%;
+    }
+}

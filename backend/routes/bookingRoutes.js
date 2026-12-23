@@ -1,8 +1,8 @@
+
 const express = require('express');
 const router = express.Router();
 const mongoose = require('mongoose');
 const User = require('../models/user');
-
 const Booking = require('../models/booking');
 const authMiddleware = require('../middleware/authMiddleware');
 const roleMiddleware = require('../middleware/roleMiddleware');
@@ -14,27 +14,36 @@ router.post(
     roleMiddleware('customer'),
     async (req, res) => {
         try {
+            console.log("BOOKING BODY:", req.body);
+
             const {
                 appliance,
-                problem,
-                address,
-                bookingDate
+                issueDescription,
+                serviceAddress,
+                preferredDate
             } = req.body;
 
-            if (!appliance || !problem || !address || !bookingDate) {
+            // Validate required fields
+            if (!appliance || !issueDescription || !serviceAddress || !preferredDate) {
                 return res.status(400).json({
                     message: 'Please provide all booking details'
                 });
             }
 
+            // Validate date format
             const datePattern = /^\d{4}-\d{2}-\d{2}$/;
-            if (!datePattern.test(bookingDate)) {
+
+            if (!datePattern.test(preferredDate)) {
                 return res.status(400).json({
                     message: 'Invalid date format. Use YYYY-MM-DD'
                 });
             }
-            const [year, month, day] = bookingDate.split('-').map(Number);
+
+            // Validate actual calendar date
+            const [year, month, day] = preferredDate.split('-').map(Number);
+
             const selectedDate = new Date(year, month - 1, day);
+
             if (
                 selectedDate.getFullYear() !== year ||
                 selectedDate.getMonth() !== month - 1 ||
@@ -44,20 +53,26 @@ router.post(
                     message: 'Invalid booking date'
                 });
             }
+
+            // Prevent past dates
             const today = new Date();
             today.setHours(0, 0, 0, 0);
+
             if (selectedDate < today) {
                 return res.status(400).json({
                     message: 'Booking date cannot be in the past'
                 });
             }
+
+            // Create booking in MongoDB
             const booking = await Booking.create({
                 customer: req.user.id,
                 appliance,
-                issueDescription: problem,
-                serviceAddress: address,
-                preferredDate: bookingDate
+                issueDescription,
+                serviceAddress,
+                preferredDate
             });
+
             res.status(201).json({
                 message: 'Booking created successfully',
                 booking
@@ -72,6 +87,7 @@ router.post(
         }
     }
 );
+
 
 // Customer views their bookings
 router.get(
@@ -99,6 +115,7 @@ router.get(
     }
 );
 
+
 // Customer cancels their booking
 router.patch(
     '/:id/cancel',
@@ -106,17 +123,16 @@ router.patch(
     roleMiddleware('customer'),
     async (req, res) => {
         try {
-            // 1. Extract booking ID
             const { id } = req.params;
 
-            // 2. Validate booking ID
+            // Validate booking ID
             if (!mongoose.Types.ObjectId.isValid(id)) {
                 return res.status(400).json({
                     message: 'Invalid booking ID'
                 });
             }
 
-            // 3. Find booking
+            // Find booking
             const booking = await Booking.findById(id);
 
             if (!booking) {
@@ -125,26 +141,25 @@ router.patch(
                 });
             }
 
-            // 4. Verify booking ownership
+            // Verify booking ownership
             if (booking.customer.toString() !== req.user.id) {
                 return res.status(403).json({
                     message: 'You cannot cancel another customer\'s booking'
                 });
             }
 
-            // 5. Check booking status
+            // Only pending bookings can be cancelled
             if (booking.status !== 'pending') {
                 return res.status(400).json({
                     message: 'Only pending bookings can be cancelled'
                 });
             }
 
-            // 6. Update booking status
+            // Update booking status
             booking.status = 'cancelled';
 
             await booking.save();
 
-            // 7. Send response
             res.status(200).json({
                 message: 'Booking cancelled successfully',
                 booking
@@ -187,6 +202,7 @@ router.get(
     }
 );
 
+
 // Technician views assigned bookings
 router.get(
     '/my-assignments',
@@ -213,6 +229,7 @@ router.get(
     }
 );
 
+
 // Technician updates booking status
 router.patch(
     '/:id/status',
@@ -220,25 +237,24 @@ router.patch(
     roleMiddleware('technician'),
     async (req, res) => {
         try {
-            // Extract booking ID and new status
             const { id } = req.params;
             const { status } = req.body;
 
-            // 1. Validate booking ID
+            // Validate booking ID
             if (!mongoose.Types.ObjectId.isValid(id)) {
                 return res.status(400).json({
                     message: 'Invalid booking ID'
                 });
             }
 
-            // 2. Validate status
+            // Validate status
             if (!['in-progress', 'completed'].includes(status)) {
                 return res.status(400).json({
                     message: 'Invalid booking status'
                 });
             }
 
-            // 3. Find booking
+            // Find booking
             const booking = await Booking.findById(id);
 
             if (!booking) {
@@ -247,14 +263,14 @@ router.patch(
                 });
             }
 
-            // 4. Verify technician ownership
+            // Verify technician ownership
             if (!booking.technician || booking.technician.toString() !== req.user.id) {
                 return res.status(403).json({
                     message: 'You are not assigned to this booking'
                 });
             }
 
-            // 5. Validate status transition
+            // Validate status transition
             if (
                 !(
                     (booking.status === 'assigned' && status === 'in-progress') ||
@@ -266,12 +282,11 @@ router.patch(
                 });
             }
 
-            // 6. Update booking status
+            // Update booking status
             booking.status = status;
 
             await booking.save();
 
-            // 7. Send response
             res.status(200).json({
                 message: 'Booking status updated successfully',
                 booking
@@ -286,6 +301,7 @@ router.patch(
         }
     }
 );
+
 
 // Admin assigns a technician to a booking
 router.patch(
