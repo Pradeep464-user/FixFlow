@@ -9,20 +9,31 @@ const authMiddleware = require('../middleware/authMiddleware');
 const User = require('../models/user');
 
 
+
 router.post('/register', async (req, res) => {
     try {
-        // 1. Extract data
-        const { name, email, password } = req.body;
+        const { name, email, password, role } = req.body;
 
-        // 2. Validate input
-        if (!name || !email || !password) {
+        // 1. Validate input
+        if (!name || !email || !password || !role) {
             return res.status(400).json({
-                message: 'Please provide name, email and password'
+                message: 'Please provide name, email, password and role'
+            });
+        }
+
+        // 2. Allow only customer and technician registration
+        if (!['customer', 'technician'].includes(role)) {
+            return res.status(403).json({
+                message: 'Invalid registration role'
             });
         }
 
         // 3. Check existing email
-        const existingUser = await User.findOne({ email });
+        const normalizedEmail = email.trim().toLowerCase();
+
+        const existingUser = await User.findOne({
+            email: normalizedEmail
+        });
 
         if (existingUser) {
             return res.status(409).json({
@@ -33,30 +44,31 @@ router.post('/register', async (req, res) => {
         // 4. Hash password
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        // 5. Create user
-        const newUser = await User.create({
-            name,
-            email,
-            password: hashedPassword
-        });
+        // 5. Set approval status
+        const approvalStatus =
+            role === 'technician' ? 'pending' : 'approved';
 
-        // 6. Generate JWT
-        const token = jwt.sign(
-            { id: newUser._id,
-                role: newUser.role
-             },
-            process.env.JWT_SECRET,
-            { expiresIn: '1d' }
-        );
+        // 6. Create user
+        const newUser = await User.create({
+            name: name.trim(),
+            email: normalizedEmail,
+            password: hashedPassword,
+            role,
+            approvalStatus
+        });
 
         // 7. Send response
         res.status(201).json({
-            message: 'User registered successfully',
-            token,
+            message: role === 'technician'
+                ? 'Registration successful. Please wait for admin approval.'
+                : 'Customer registered successfully',
+
             user: {
                 id: newUser._id,
                 name: newUser.name,
-                email: newUser.email
+                email: newUser.email,
+                role: newUser.role,
+                approvalStatus: newUser.approvalStatus
             }
         });
 
@@ -68,6 +80,7 @@ router.post('/register', async (req, res) => {
         });
     }
 });
+
 
 router.post('/login', async (req, res) => {
     try {
@@ -109,6 +122,14 @@ router.post('/login', async (req, res) => {
                 message: 'Please select the correct account type'
             });
         }
+        // Check technician approval
+        if (user.role === 'technician' && user.approvalStatus !== 'approved') {
+            return res.status(403).json({
+                message: user.approvalStatus === 'pending'
+                ? 'Your account is waiting for admin approval'
+                : 'Your technician account has been rejected'
+            });
+        }
 
         // 5. Generate JWT
         const token = jwt.sign(
@@ -127,7 +148,8 @@ router.post('/login', async (req, res) => {
                 id: user._id,
                 name: user.name,
                 email: user.email,
-                role: user.role
+                role: user.role,
+                approvalStatus: user.approvalStatus
             }
         });
 

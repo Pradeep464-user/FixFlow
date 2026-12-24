@@ -1,8 +1,8 @@
+
 const mongoose = require('mongoose');
 
-
 const userSchema = new mongoose.Schema({
-    name: { 
+    name: {
         type: String,
         required: true
     },
@@ -22,6 +22,12 @@ const userSchema = new mongoose.Schema({
         type: String,
         enum: ['customer', 'admin', 'technician'],
         default: 'customer'
+    },
+
+    approvalStatus: {
+        type: String,
+        enum: ['pending', 'approved', 'rejected'],
+        default: 'approved'
     }
 
 }, { timestamps: true });

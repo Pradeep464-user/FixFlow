@@ -1,67 +1,99 @@
 
 import { useState } from 'react';
-import { Link, 
-    useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import './Login.css';
 import heroImage from '../assets/login-illustration.png';
 
 function Login() {
     const [role, setRole] = useState('customer');
     const navigate = useNavigate();
+
     const [isRegister, setIsRegister] = useState(false);
+
+    const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [confirmPassword, setConfirmPassword] = useState('');
+
     const [error, setError] = useState('');
+    const [success, setSuccess] = useState('');
     const [loading, setLoading] = useState(false);
 
     const handleSubmit = async (e) => {
-    e.preventDefault();
+        e.preventDefault();
 
-    setError('');
-    setLoading(true);
+        setError('');
+        setSuccess('');
 
-    try {
-        const response = await fetch(
-            'http://localhost:5000/api/auth/login',
-            {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    email,
-                    password,
-                    role
-                })
+        // Validate password confirmation during registration
+        if (isRegister && password !== confirmPassword) {
+            setError('Passwords do not match');
+            return;
+        }
+
+        setLoading(true);
+
+        try {
+            const endpoint = isRegister
+                ? 'register'
+                : 'login';
+
+            const requestBody = isRegister
+                ? { name, email, password, role }
+                : { email, password, role };
+
+            const response = await fetch(
+                `http://localhost:5000/api/auth/${endpoint}`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(requestBody)
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Something went wrong');
             }
-        );
 
-        const data = await response.json();
+            // Registration successful
+            if (isRegister) {
+                setSuccess(data.message);
 
-        if (!response.ok) {
-            throw new Error(data.message || 'Login failed');
+                // Switch to login after registration
+                setIsRegister(false);
+                setPassword('');
+                setConfirmPassword('');
+                setName('');
+
+                return;
+            }
+
+            // Login successful
+            localStorage.setItem('token', data.token);
+            localStorage.setItem('user', JSON.stringify(data.user));
+
+            if (data.user.role === 'technician') {
+                navigate('/technician-dashboard');
+            } else {
+                navigate('/customer-dashboard');
+            }
+
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setLoading(false);
         }
-
-        localStorage.setItem('token', data.token);
-        localStorage.setItem('user', JSON.stringify(data.user));
-
-        if (data.user.role === 'technician') {
-            navigate('/technician-dashboard');
-        } else {
-            navigate('/customer-dashboard');
-        }
-    } catch (err) {
-        setError(err.message);
-    } finally {
-        setLoading(false);
-    }
-};
+    };
 
     return (
         <div className="login-page">
             <div className="login-container">
 
-                {/* LEFT PANEL - LOGIN FORM */}
+                {/* LEFT PANEL */}
                 <div className="login-left">
 
                     <h1 className="login-logo">
@@ -107,66 +139,87 @@ function Login() {
 
                     {/* LOGIN / REGISTRATION FORM */}
                     <form onSubmit={handleSubmit}>
+
                         {error && (
                             <p className="login-error">
                                 {error}
-                                </p>
-)}
+                            </p>
+                        )}
+
+                        {success && (
+                            <p className="login-success">
+                                {success}
+                            </p>
+                        )}
 
                         {isRegister && (
                             <input
                                 type="text"
                                 placeholder="Full name"
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
                                 required
                             />
                         )}
 
                         <input
-                        type="email"
-                        placeholder="✉  E-mail address"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
+                            type="email"
+                            placeholder="✉  E-mail address"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
                         />
 
                         <input
-                        type="password"
-                        placeholder="🔒  Password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-/>
+                            type="password"
+                            placeholder="🔒  Password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
 
                         {isRegister && (
                             <input
                                 type="password"
                                 placeholder="Confirm password"
+                                value={confirmPassword}
+                                onChange={(e) => setConfirmPassword(e.target.value)}
                                 required
                             />
                         )}
 
                         <button
-                        className="sign-in-button"
-                        type="submit"
-                        disabled={loading}
+                            className="sign-in-button"
+                            type="submit"
+                            disabled={loading}
                         >
-                            {loading ? 'PLEASE WAIT...' : 'SIGN IN'}
-                            </button>
+                            {loading
+                                ? 'PLEASE WAIT...'
+                                : isRegister
+                                    ? 'CREATE ACCOUNT'
+                                    : 'SIGN IN'}
+                        </button>
 
                     </form>
 
-                    {/* MOBILE REGISTRATION LINK */}
+                    {/* SIGN IN / SIGN UP TOGGLE */}
                     <p className="mobile-register">
+
                         {isRegister
                             ? 'Already have an account?'
                             : "Don't have an account?"}
 
                         <button
                             type="button"
-                            onClick={() => setIsRegister(!isRegister)}
+                            onClick={() => {
+                                setIsRegister(!isRegister);
+                                setError('');
+                                setSuccess('');
+                            }}
                         >
                             {isRegister ? 'Sign In' : 'Sign Up'}
                         </button>
+
                     </p>
 
                     {/* BACK TO HOME */}
@@ -176,7 +229,7 @@ function Login() {
 
                 </div>
 
-                {/* RIGHT PANEL - FULL ILLUSTRATION */}
+                {/* RIGHT PANEL */}
                 <div className="login-right">
 
                     <img

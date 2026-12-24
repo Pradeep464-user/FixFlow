@@ -172,3 +172,38 @@ body {
         display: block;
     }
 }
+
+.login-success {
+    color: #16803c;
+    background: #eaf8ef;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.mobile-register {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #555;
+}
+
+.mobile-register button {
+    border: none;
+    background: none;
+    color: #347EE0;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.login-success {
+    color: #16803c;
+    background: #eaf8ef;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
