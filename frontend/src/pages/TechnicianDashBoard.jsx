@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import './TechnicianDashBoard.css';
+import ProfileDropdown from '../components/ProfileDropdown';
 
 function TechnicianDashboard() {
-    const user = JSON.parse(localStorage.getItem('user') || '{}');
-
+    
     const [assignedBookings, setAssignedBookings] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
@@ -102,16 +102,8 @@ function TechnicianDashboard() {
                     <span className="brand-flow">Flow</span>
                 </div>
 
-                <div className="tech-profile">
-                    <div className="profile-avatar">
-                        {(user.name || 'T').charAt(0).toUpperCase()}
-                    </div>
+                <ProfileDropdown/>
 
-                    <div>
-                        <strong>{user.name || 'Technician'}</strong>
-                        <small>Technician</small>
-                    </div>
-                </div>
             </header>
 
             <div className="tech-body">
@@ -199,7 +191,7 @@ function TechnicianDashboard() {
                                     <span className="tech-status">
                                         {booking.status.replace('-', ' ').toUpperCase()}
                                     </span>
-                                </div>
+                                </div>a
 
                                 <h3>{booking.appliance}</h3>
 

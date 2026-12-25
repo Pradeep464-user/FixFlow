@@ -1,10 +1,10 @@
 
 import { useState, useEffect } from 'react';
 import './CustomerDashBoard.css';
+import ProfileDropdown from '../components/ProfileDropdown';
 
 function CustomerDashboard() {
-    const user = JSON.parse(localStorage.getItem('user') || '{}');
-
+    
     // Booking tracking states
     const [bookingNumber, setBookingNumber] = useState('');
     const [bookings, setBookings] = useState([]);
@@ -225,20 +225,7 @@ function CustomerDashboard() {
 
                     <span className="notification">♧</span>
 
-                    <div className="profile">
-
-                        <div className="profile-avatar">
-                            {(user.name || 'U').charAt(0).toUpperCase()}
-                        </div>
-
-                        <div>
-                            <strong>{user.name || 'Customer'}</strong>
-                            <small>Customer</small>
-                        </div>
-
-                        <span className="dropdown">⌄</span>
-
-                    </div>
+                    <ProfileDropdown />
 
                 </div>
 

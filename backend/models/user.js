@@ -28,6 +28,37 @@ const userSchema = new mongoose.Schema({
         type: String,
         enum: ['pending', 'approved', 'rejected'],
         default: 'approved'
+    },
+
+    // Common profile details
+    phone: {
+        type: String,
+        default: ''
+    },
+
+    address: {
+        house: { type: String, default: '' },
+        street: { type: String, default: '' },
+        area: { type: String, default: '' },
+        city: { type: String, default: '' },
+        pincode: { type: String, default: '' }
+    },
+
+    // Technician-specific details
+    experience: {
+        type: Number,
+        default: 0,
+        min: 0
+    },
+
+    skills: {
+        type: [String],
+        default: []
+    },
+
+    availability: {
+        type: Boolean,
+        default: true
     }
 
 }, { timestamps: true });

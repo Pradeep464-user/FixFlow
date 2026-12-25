@@ -1,7 +1,6 @@
 
 /* =====================================
    FIXFLOW ADMIN DASHBOARD
-   Brand: Navy + Bright Blue
 ===================================== */
 
 * {
@@ -12,28 +11,31 @@
     min-height: 100vh;
     width: 100%;
     background: #F5F9FF;
-    font-family: Arial, Helvetica, sans-serif;
     color: #17345A;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-/* HEADER */
+/* =====================================
+   HEADER
+===================================== */
 
 .admin-header {
-    height: 65px;
+    height: 68px;
+    width: 100%;
+    padding: 0 32px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 30px;
     background: #FFFFFF;
-    border-bottom: 1px solid #E4EDF8;
+    border-bottom: 1px solid #E5ECF4;
 }
 
 .admin-brand {
     display: flex;
     align-items: center;
     font-size: 25px;
-    font-weight: 700;
-    letter-spacing: -1.2px;
+    font-weight: 800;
+    letter-spacing: -1px;
 }
 
 .admin-brand-fix {
@@ -47,57 +49,60 @@
 .admin-profile {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
 }
 
 .admin-avatar {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: #E8F2FF;
-    color: #246FBD;
     display: flex;
     align-items: center;
     justify-content: center;
+    background: #EAF2FC;
+    color: #245A9C;
+    font-size: 15px;
     font-weight: 700;
 }
 
-.admin-profile strong,
+.admin-profile strong {
+    display: block;
+    font-size: 13px;
+    color: #17345A;
+}
+
 .admin-profile small {
     display: block;
-}
-
-.admin-profile strong {
-    font-size: 12px;
-}
-
-.admin-profile small {
-    font-size: 10px;
+    margin-top: 3px;
     color: #8293A8;
-    margin-top: 4px;
+    font-size: 11px;
 }
 
-/* BODY */
+/* =====================================
+   DASHBOARD BODY
+===================================== */
 
 .admin-body {
     display: flex;
-    min-height: calc(100vh - 65px);
+    min-height: calc(100vh - 68px);
 }
 
-/* SIDEBAR */
+/* =====================================
+   SIDEBAR
+===================================== */
 
 .admin-sidebar {
     width: 235px;
     flex-shrink: 0;
-    padding: 25px 13px;
+    padding: 28px 16px;
     background: #FFFFFF;
-    border-right: 1px solid #E4EDF8;
+    border-right: 1px solid #E5ECF4;
 }
 
 .admin-sidebar-title {
-    padding: 0 15px;
-    margin-bottom: 17px;
-    color: #9AAABD;
+    padding: 0 12px;
+    margin-bottom: 18px;
+    color: #91A0B2;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -106,87 +111,89 @@
 .admin-sidebar nav {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 5px;
 }
 
 .admin-nav-item {
-    min-height: 50px;
     width: 100%;
+    min-height: 43px;
+    padding: 0 13px;
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 0 17px;
+    gap: 12px;
     border: none;
-    border-radius: 12px;
+    border-radius: 6px;
     background: transparent;
-    color: #405875;
-    font-size: 14px;
+    color: #61758E;
+    font-size: 13px;
     font-weight: 600;
     text-align: left;
     cursor: pointer;
-    transition: 0.2s;
+    transition: background 0.18s ease, color 0.18s ease;
 }
 
 .admin-nav-item span {
-    width: 20px;
-    font-size: 19px;
+    width: 19px;
+    font-size: 17px;
     text-align: center;
 }
 
 .admin-nav-item:hover {
-    background: #EDF5FF;
-    color: #246FBD;
+    background: #F3F7FC;
+    color: #245A9C;
 }
 
 .admin-nav-item.active {
-    background: #2D83DF;
-    color: #FFFFFF;
-    box-shadow: 0 4px 10px rgba(45, 131, 223, 0.18);
+    background: #EAF2FC;
+    color: #245A9C;
 }
 
-/* MAIN */
+/* =====================================
+   MAIN CONTENT
+===================================== */
 
 .admin-main {
-    flex: 1;
     min-width: 0;
-    padding: 32px 40px 50px;
-    background: #F5F9FF;
+    flex: 1;
+    padding: 30px 34px;
 }
 
-/* HEADING */
-
 .admin-heading {
-    margin-bottom: 28px;
+    margin-bottom: 25px;
 }
 
 .admin-heading h1 {
-    margin: 0 0 8px;
+    margin: 0;
     color: #17345A;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 27px;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
 }
 
 .admin-heading p {
-    margin: 0;
-    color: #71839A;
-    font-size: 14px;
+    margin: 8px 0 0;
+    color: #8293A8;
+    font-size: 13px;
+    line-height: 1.5;
 }
 
-/* STATISTICS */
+/* =====================================
+   STATISTICS
+===================================== */
 
 .admin-stats {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-    margin-bottom: 28px;
+    gap: 17px;
+    margin-bottom: 24px;
 }
 
 .admin-stat-card {
-    padding: 21px;
+    min-width: 0;
+    padding: 19px;
     background: #FFFFFF;
-    border: 1px solid #E1EBF7;
-    border-radius: 15px;
-    box-shadow: 0 3px 12px rgba(23, 52, 90, 0.04);
+    border: 1px solid #E5ECF4;
+    border-radius: 9px;
 }
 
 .admin-stat-top {
@@ -197,114 +204,125 @@
 }
 
 .admin-stat-top span {
-    color: #71839A;
+    color: #71849B;
     font-size: 12px;
     font-weight: 600;
 }
 
 .admin-stat-icon {
-    width: 35px;
-    height: 35px;
+    width: 34px;
+    height: 34px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 10px;
-    background: #EAF3FF;
-    color: #2D83DF;
-    font-size: 18px;
+    border-radius: 7px;
+    background: #EDF4FD;
+    color: #347EE0;
+    font-size: 17px;
 }
 
 .admin-stat-card h2 {
-    margin: 15px 0 0;
+    margin: 17px 0 0;
     color: #172477;
     font-size: 29px;
+    font-weight: 700;
 }
 
-/* CONTENT CARDS */
+/* =====================================
+   CONTENT CARDS
+===================================== */
 
 .admin-content-card {
-    padding: 24px;
-    margin-bottom: 24px;
+    padding: 22px;
+    margin-bottom: 22px;
     background: #FFFFFF;
-    border: 1px solid #E1EBF7;
-    border-radius: 16px;
-    box-shadow: 0 3px 12px rgba(23, 52, 90, 0.04);
+    border: 1px solid #E5ECF4;
+    border-radius: 9px;
 }
 
 .admin-card-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
 }
 
-.admin-card-header h2,
-.admin-content-card > h2 {
-    margin: 0 0 6px;
+.admin-card-header h2 {
+    margin: 0;
     color: #17345A;
-    font-size: 18px;
+    font-size: 16px;
+    font-weight: 700;
 }
 
 .admin-card-header p {
-    margin: 0;
-    color: #8293A8;
+    margin: 6px 0 0;
+    color: #8A9AAF;
     font-size: 12px;
 }
 
+/* =====================================
+   BUTTONS
+===================================== */
+
 .admin-outline-button {
-    padding: 9px 17px;
-    border: 1px solid #2D83DF;
-    border-radius: 22px;
+    min-height: 35px;
+    padding: 0 13px;
+    border: 1px solid #DCE5EF;
+    border-radius: 6px;
     background: #FFFFFF;
-    color: #2D83DF;
-    font-size: 11px;
-    font-weight: 700;
+    color: #355779;
+    font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
 }
 
-.admin-outline-button:hover {
-    background: #EDF5FF;
+.admin-outline-button:hover:not(:disabled) {
+    background: #F3F7FC;
+    border-color: #B9CDE2;
 }
 
-.admin-count {
-    padding: 7px 13px;
-    border-radius: 20px;
-    background: #EAF3FF;
-    color: #2D83DF;
-    font-size: 11px;
-    font-weight: 700;
+.admin-outline-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
 }
 
-/* RECENT BOOKINGS */
+/* =====================================
+   RECENT BOOKINGS
+===================================== */
 
 .admin-recent-booking {
+    min-height: 66px;
+    padding: 13px 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 16px 0;
-    border-top: 1px solid #E8EFF8;
+    gap: 15px;
+    border-top: 1px solid #EDF1F6;
 }
 
 .admin-recent-booking strong {
-    display: block;
-    color: #17345A;
+    color: #294969;
     font-size: 13px;
 }
 
 .admin-recent-booking p {
-    margin: 6px 0 0;
-    color: #8293A8;
+    margin: 5px 0 0;
+    color: #8A9AAF;
     font-size: 11px;
 }
 
-/* STATUS */
+/* =====================================
+   STATUS LABELS
+===================================== */
 
 .admin-status {
-    display: inline-block;
-    padding: 6px 11px;
-    border-radius: 20px;
+    width: fit-content;
+    flex-shrink: 0;
+    padding: 5px 9px;
+    border-radius: 5px;
     font-size: 10px;
     font-weight: 700;
     text-transform: capitalize;
@@ -312,75 +330,105 @@
 }
 
 .admin-status.pending {
-    background: #FFF4E5;
-    color: #B7791F;
+    background: #FFF5DF;
+    color: #A97716;
 }
 
 .admin-status.assigned {
-    background: #EAF3FF;
-    color: #2D83DF;
+    background: #EAF2FC;
+    color: #2866A9;
 }
 
 .admin-status.in-progress {
-    background: #EDF0FF;
-    color: #536ED0;
+    background: #EAF3FF;
+    color: #347EE0;
 }
 
-.admin-status.completed,
-.admin-status.available {
-    background: #E5F7F0;
-    color: #239B73;
+.admin-status.completed {
+    background: #E9F6EE;
+    color: #27804A;
 }
 
 .admin-status.cancelled {
     background: #FDECEC;
-    color: #D14B4B;
+    color: #C04444;
+}
+
+.admin-status.available {
+    background: #E9F6EE;
+    color: #27804A;
 }
 
 .admin-status.capacity {
-    background: #FFF4E5;
-    color: #B7791F;
+    background: #FFF1E8;
+    color: #B66B2A;
 }
 
-/* WORKLOAD */
+/* =====================================
+   TECHNICIAN WORKLOAD
+===================================== */
 
 .admin-workload {
-    padding: 14px 0;
-    border-top: 1px solid #E8EFF8;
+    padding: 15px 0;
+    border-top: 1px solid #EDF1F6;
 }
 
 .admin-workload-info {
     display: flex;
+    align-items: center;
     justify-content: space-between;
+    gap: 12px;
     margin-bottom: 10px;
-    gap: 10px;
 }
 
 .admin-workload-info strong {
-    color: #17345A;
-    font-size: 12px;
+    color: #294969;
+    font-size: 13px;
 }
 
 .admin-workload-info span {
-    color: #71839A;
+    color: #8293A8;
     font-size: 11px;
 }
 
 .admin-progress {
-    width: 100%;
     height: 7px;
     overflow: hidden;
     border-radius: 10px;
-    background: #EAF0F7;
+    background: #EDF2F8;
 }
 
 .admin-progress div {
     height: 100%;
     border-radius: 10px;
     background: #347EE0;
+    transition: width 0.25s ease;
 }
 
-/* TABLE */
+/* =====================================
+   COUNTS AND PLACEHOLDERS
+===================================== */
+
+.admin-count {
+    padding: 6px 10px;
+    border-radius: 5px;
+    background: #EDF4FD;
+    color: #347EE0;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.admin-placeholder {
+    padding: 18px 0;
+    margin: 0;
+    color: #8A9AAF;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   BOOKINGS TABLE
+===================================== */
 
 .admin-table-wrapper {
     width: 100%;
@@ -391,38 +439,42 @@
     width: 100%;
     border-collapse: collapse;
     text-align: left;
+    white-space: nowrap;
 }
 
 .admin-table th {
-    padding: 14px 12px;
-    background: #F5F9FF;
-    color: #71839A;
+    padding: 13px 12px;
+    background: #F7F9FC;
+    color: #71849B;
     font-size: 11px;
     font-weight: 700;
-    white-space: nowrap;
 }
 
 .admin-table td {
-    padding: 16px 12px;
-    border-bottom: 1px solid #E8EFF8;
-    color: #405875;
+    padding: 15px 12px;
+    border-bottom: 1px solid #EDF1F6;
+    color: #355779;
     font-size: 12px;
-    white-space: nowrap;
 }
 
-.admin-table td:first-child {
-    color: #2D83DF;
-    font-weight: 700;
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
 }
 
-/* TECHNICIAN MANAGEMENT */
+.admin-table tbody tr:hover {
+    background: #FAFCFF;
+}
+
+/* =====================================
+   TECHNICIAN MANAGEMENT
+===================================== */
 
 .admin-technician-card {
     display: flex;
     align-items: center;
     gap: 15px;
-    padding: 18px 0;
-    border-top: 1px solid #E8EFF8;
+    padding: 17px 0;
+    border-top: 1px solid #EDF1F6;
 }
 
 .admin-technician-avatar {
@@ -433,18 +485,20 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: #E8F2FF;
-    color: #246FBD;
+    background: #EAF2FC;
+    color: #245A9C;
+    font-size: 16px;
     font-weight: 700;
 }
 
 .admin-technician-details {
-    flex: 1;
     min-width: 0;
+    flex: 1;
 }
 
 .admin-technician-details strong {
-    color: #17345A;
+    display: block;
+    color: #294969;
     font-size: 13px;
 }
 
@@ -452,219 +506,257 @@
     margin: 5px 0 0;
     color: #8293A8;
     font-size: 11px;
+    overflow-wrap: anywhere;
 }
 
-/* ASSIGNMENT CENTER */
+/* =====================================
+   TECHNICIAN APPROVAL ACTIONS
+===================================== */
+
+.admin-approval-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.admin-approve-button {
+    min-width: 88px;
+    padding: 9px 16px;
+    border: 1px solid #2D83DF;
+    border-radius: 6px;
+    background: #2D83DF;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.admin-approve-button:hover:not(:disabled) {
+    background: #246FBD;
+    border-color: #246FBD;
+}
+
+.admin-reject-button {
+    min-width: 78px;
+    padding: 9px 15px;
+    border: 1px solid #D9E2EC;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #536B87;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.admin-reject-button:hover:not(:disabled) {
+    background: #FDECEC;
+    border-color: #E6A6A6;
+    color: #C43D3D;
+}
+
+.admin-approve-button:disabled,
+.admin-reject-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.admin-approve-button:focus-visible,
+.admin-reject-button:focus-visible,
+.admin-outline-button:focus-visible,
+.admin-nav-item:focus-visible {
+    outline: 3px solid rgba(45, 131, 223, 0.22);
+    outline-offset: 2px;
+}
+
+.admin-approval-error {
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    border: 1px solid #F1CACA;
+    border-radius: 7px;
+    background: #FFF7F7;
+    color: #B83B3B;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   ASSIGNMENT CENTER
+===================================== */
 
 .admin-assignment-card {
-    padding: 20px;
-    border: 1px solid #E1EBF7;
-    border-radius: 13px;
-    background: #FFFFFF;
+    padding: 19px 0;
+    border-top: 1px solid #EDF1F6;
 }
 
 .admin-assignment-top {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
+    gap: 15px;
 }
 
 .admin-booking-id {
-    color: #2D83DF;
+    color: #8293A8;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .admin-assignment-top h3 {
-    margin: 9px 0 6px;
-    color: #17345A;
-    font-size: 16px;
+    margin: 8px 0;
+    color: #294969;
+    font-size: 15px;
 }
 
 .admin-assignment-top p {
     margin: 0;
-    color: #71839A;
+    color: #8293A8;
     font-size: 12px;
+    line-height: 1.5;
 }
 
 .admin-assignment-details {
     display: flex;
     flex-wrap: wrap;
-    gap: 18px;
-    padding: 17px 0;
-    margin-top: 18px;
-    border-top: 1px solid #E8EFF8;
-    color: #536B87;
+    gap: 12px 22px;
+    margin-top: 17px;
+}
+
+.admin-assignment-details span {
+    color: #647A94;
     font-size: 11px;
+    overflow-wrap: anywhere;
 }
 
 .admin-recommendation {
-    padding: 19px;
-    border: 1px solid #DCEBFC;
-    border-radius: 12px;
-    background: #F5F9FF;
+    padding: 15px;
+    margin-top: 17px;
+    border: 1px solid #E5ECF4;
+    border-radius: 7px;
+    background: #F8FAFD;
 }
 
 .admin-recommendation-label {
-    color: #2D83DF;
-    font-size: 11px;
+    color: #347EE0;
+    font-size: 10px;
     font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
 }
 
 .admin-recommendation h3 {
-    margin: 10px 0 7px;
-    color: #17345A;
-    font-size: 15px;
+    margin: 8px 0;
+    color: #355779;
+    font-size: 13px;
 }
 
 .admin-recommendation p {
-    margin: 0 0 17px;
-    color: #71839A;
-    font-size: 12px;
+    margin: 0;
+    color: #8293A8;
+    font-size: 11px;
     line-height: 1.6;
 }
 
-/* BUTTONS */
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
 
-.admin-primary-button {
-    padding: 11px 20px;
-    border: none;
-    border-radius: 22px;
-    background: #2D83DF;
-    color: #FFFFFF;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: not-allowed;
-    opacity: 0.65;
-}
-
-/* PLACEHOLDER */
-
-.admin-placeholder {
-    margin-top: 20px;
-    color: #8293A8;
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-/* TABLET */
-
-@media (max-width: 1050px) {
+@media (max-width: 1100px) {
     .admin-stats {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .admin-main {
-        padding: 28px 24px;
+        padding: 25px;
     }
 }
 
-/* MOBILE */
+@media (max-width: 800px) {
+    .admin-body {
+        flex-direction: column;
+    }
 
-@media (max-width: 700px) {
+    .admin-sidebar {
+        width: 100%;
+        padding: 12px 15px;
+        border-right: none;
+        border-bottom: 1px solid #E5ECF4;
+    }
+
+    .admin-sidebar-title {
+        margin-bottom: 10px;
+    }
+
+    .admin-sidebar nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+
+    .admin-nav-item {
+        width: auto;
+        min-width: max-content;
+        padding: 0 12px;
+    }
+
+    .admin-main {
+        padding: 22px 18px;
+    }
+}
+
+@media (max-width: 600px) {
     .admin-header {
-        padding: 0 15px;
+        height: 62px;
+        padding: 0 16px;
     }
 
     .admin-brand {
         font-size: 22px;
     }
 
-    .admin-sidebar {
-        width: 62px;
-        padding: 15px 7px;
-    }
-
-    .admin-sidebar-title {
-        display: none;
-    }
-
-    .admin-nav-item {
-        justify-content: center;
-        padding: 0;
-        font-size: 0;
-    }
-
-    .admin-nav-item span {
-        font-size: 18px;
-    }
-
-    .admin-main {
-        padding: 22px 14px;
+    .admin-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
     }
 
     .admin-heading h1 {
-        font-size: 23px;
-    }
-
-    .admin-heading p {
-        font-size: 12px;
-        line-height: 1.5;
-    }
-
-    .admin-stats {
-        gap: 10px;
-    }
-
-    .admin-stat-card {
-        padding: 14px 11px;
-    }
-
-    .admin-stat-top span {
-        font-size: 10px;
-    }
-
-    .admin-stat-icon {
-        width: 28px;
-        height: 28px;
-        font-size: 14px;
-    }
-
-    .admin-stat-card h2 {
-        font-size: 23px;
+        font-size: 21px;
     }
 
     .admin-content-card {
-        padding: 17px 13px;
-    }
-
-    .admin-card-header h2 {
-        font-size: 15px;
-    }
-
-    .admin-recent-booking {
-        align-items: flex-start;
+        padding: 16px;
     }
 
     .admin-technician-card {
         flex-wrap: wrap;
+        gap: 12px;
     }
 
     .admin-technician-details {
         min-width: 100px;
     }
 
-    .admin-assignment-card {
-        padding: 15px;
+    .admin-approval-actions {
+        width: 100%;
+        margin-left: 0;
+        padding-top: 5px;
     }
 
-    .admin-assignment-top h3 {
-        font-size: 14px;
+    .admin-approve-button,
+    .admin-reject-button {
+        flex: 1;
+        padding: 10px;
+    }
+
+    .admin-assignment-top {
+        flex-direction: column;
     }
 
     .admin-assignment-details {
         flex-direction: column;
         gap: 9px;
-    }
-}
-
-@media (max-width: 390px) {
-    .admin-stats {
-        grid-template-columns: 1fr;
-    }
-
-    .admin-profile small {
-        font-size: 9px;
     }
 }

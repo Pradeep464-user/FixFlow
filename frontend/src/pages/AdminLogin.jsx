@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import './AdminLogin.css';
 import adminImage from '../assets/admin-illustration.png';
 
+
 function AdminLogin() {
 
     const navigate = useNavigate();

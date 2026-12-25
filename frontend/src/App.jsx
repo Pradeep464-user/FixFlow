@@ -6,6 +6,7 @@ import CustomerDashboard from './pages/CustomerDashBoard';
 import TechnicianDashboard from './pages/TechnicianDashBoard';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminLogin from './pages/AdminLogin';
+import Profile from './pages/Profile';
 
 function App() {
     return (
@@ -16,6 +17,7 @@ function App() {
             <Route path="/technician-dashboard" element={<TechnicianDashboard />} />
             <Route path="/admin-dashboard" element={<AdminDashboard />} />
             <Route path="/admin-login" element={<AdminLogin />} />
+            <Route path="/profile" element={<Profile />} />
         </Routes>
     );
 }
